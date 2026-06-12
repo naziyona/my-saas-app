@@ -1,0 +1,111 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: 50px auto;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: navy;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+    width: 200px;
+    margin-right: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+#response {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>SaaS приветствие</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Добро пожаловать!</h1>
+    <input type="text" id="usernameInput" placeholder="Ваше имя">
+    <button onclick="sendRequest()">Отправить</button>
+    <div id="response"></div>
+
+    <script>
+        const API_URL = 'https://naziyona.pythonanywhere.com/hello';
+        
+        async function sendRequest() {
+            const username = document.querySelector('#usernameInput').value.trim();
+            const responseDiv = document.querySelector('#response');
+            
+            if (!username) {
+                responseDiv.innerHTML = '❌ Введите имя!';
+                return;
+            }
+            
+            responseDiv.innerHTML = '⏳ Отправка...';
+            
+            try {
+                const response = await fetch(`${API_URL}?username=${encodeURIComponent(username)}`);
+                const data = await response.json();
+                responseDiv.innerHTML = `✨ ${data.message} ✨`;
+                document.querySelector('#usernameInput').value = '';
+            } catch(err) {
+                responseDiv.innerHTML = '❌ Ошибка соединения с сервером';
+                console.error(err);
+            }
+        }
+        
+        document.querySelector('#usernameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendRequest();
+        });
+    </script>
+</body>
+</html>
+const API_URL = 'https://naziyona.pythonanywhere.com/hello';
+
+async function sendRequest() {
+    const username = document.querySelector('#usernameInput').value.trim();
+    const responseDiv = document.querySelector('#response');
+    
+    if (!username) {
+        responseDiv.innerHTML = '❌ Введите имя!';
+        return;
+    }
+    
+    responseDiv.innerHTML = '⏳ Отправка...';
+    
+    try {
+        const response = await fetch(`${API_URL}?username=${encodeURIComponent(username)}`);
+        const data = await response.json();
+        responseDiv.innerHTML = `✨ ${data.message} ✨`;
+        document.querySelector('#usernameInput').value = '';
+    } catch(err) {
+        responseDiv.innerHTML = '❌ Ошибка соединения с сервером';
+        console.error(err);
+    }
+}
+
+document.querySelector('#usernameInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') sendRequest();
+});
